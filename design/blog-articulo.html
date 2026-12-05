@@ -515,6 +515,15 @@
     }
     .blog-post-nav { justify-content: space-between; }
     .blog-post-nav__link, .blog-post-nav__link:hover { border: 0; background: transparent; padding-inline: 0; }
+      /* Miga de pan */
+    .blog-breadcrumb { width: 100%; max-width: var(--container-prose); margin-inline: auto; }
+    .blog-breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; margin: 0; padding: 0; list-style: none; font-size: .875rem; color: var(--text-secondary); }
+    .blog-breadcrumb li { display: inline-flex; align-items: center; min-height: 44px; }
+    .blog-breadcrumb li + li::before { content: "›"; margin-right: .5rem; color: var(--text-muted); }
+    .blog-breadcrumb a { color: var(--text-secondary); text-decoration: none; }
+    .blog-breadcrumb a:hover { color: var(--gold-primary); text-decoration: underline; }
+    html.blog[data-theme="dark"] .blog-breadcrumb a:hover { color: var(--gold-light); }
+    .blog-breadcrumb [aria-current="page"] { color: var(--text-primary); font-weight: 600; }
   </style>
 </head>
 
@@ -554,7 +563,6 @@
       <div class="container blog-post-hero__inner">
         <div class="blog-post-hero__content">
           <div class="blog-post-hero__top">
-            <a class="blog-post-hero__back" href="blog-listado.html">← Volver al blog</a>
             <span class="blog-post-hero__category">Estrategia financiera</span>
           </div>
           <h1>Título del artículo de muestra uno</h1>
@@ -564,15 +572,16 @@
       </div>
     </header>
 
-    <section class="blog-toolbar" aria-label="Categorías del blog">
+    <section class="blog-toolbar" aria-label="Ubicación en el blog">
       <div class="container blog-toolbar__inner">
 
-        <nav class="blog-categories" aria-label="Categorías del blog">
-          <a class="blog-chip" href="blog-listado.html">Todas</a>
-          <a class="blog-chip blog-chip--active" href="blog-listado.html?categoria=estrategia-financiera" aria-current="page">Estrategia financiera</a>
-          <a class="blog-chip" href="blog-listado.html?categoria=finanzas-personales">Finanzas personales</a>
-          <a class="blog-chip" href="blog-listado.html?categoria=negocio-y-tarifas">Negocio y tarifas</a>
-          <a class="blog-chip" href="blog-listado.html?categoria=mentalidad-y-metodo">Mentalidad y método</a>
+        <nav class="blog-breadcrumb" aria-label="Miga de pan">
+          <ol>
+            <li><a href="../pages/index.html">Inicio</a></li>
+            <li><a href="blog-listado.html">Blog</a></li>
+            <li><a href="blog-listado.html?categoria=estrategia-financiera">Estrategia financiera</a></li>
+            <li aria-current="page">Título del artículo de muestra uno</li>
+          </ol>
         </nav>
       </div>
     </section>
