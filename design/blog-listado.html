@@ -1,0 +1,291 @@
+<!doctype html>
+<html class="blog" lang="es" data-theme="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Blog · Maqueta editorial | Chusa Fernández</title>
+  <meta name="description" content="Maqueta editorial del listado del blog de Chusa Fernández. Textos de marcador para revisión de diseño.">
+  <script>
+    (function () {
+      var mode = new URLSearchParams(window.location.search).get('theme');
+      if (mode === 'light' || mode === 'dark') {
+        document.documentElement.setAttribute('data-theme', mode);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../pages/assets/css/alquimia.css">
+  <style>
+    /* Ajustes mínimos del blog usando únicamente tokens de alquimia.css */
+    html.blog[data-theme="dark"] {
+      --text-primary: #F4EFE6;
+      --ink: var(--text-primary);
+      --rule: var(--neutral-500);
+    }
+    html.blog[data-theme="dark"] .brand-role,
+    html.blog[data-theme="dark"] .blog-meta,
+    html.blog[data-theme="dark"] .blog-cover__label {
+      color: var(--text-secondary);
+    }
+    html.blog[data-theme="dark"] .nav-list a {
+      color: var(--text-secondary);
+    }
+    html.blog[data-theme="dark"] .nav-list a:hover,
+    html.blog[data-theme="dark"] .nav-list a[aria-current="page"] {
+      color: var(--gold-primary);
+    }
+    html.blog[data-theme="dark"] .nav-list .nav-cta {
+      background: var(--gold-primary);
+      border-color: var(--gold-primary);
+      color: var(--purple-deep);
+    }
+    html.blog[data-theme="dark"] .nav-list .nav-cta:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+      color: var(--purple-deep);
+    }
+    html.blog[data-theme="dark"] .nav-toggle:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+    }
+    html.blog[data-theme="dark"] .service-card {
+      background: var(--bg-primary);
+      border-color: var(--neutral-500);
+    }
+    html.blog[data-theme="dark"] .service-card > a:last-child:hover {
+      color: var(--gold-light);
+    }
+    html.blog[data-theme="dark"] .btn--primary {
+      background: var(--gold-primary);
+      color: var(--purple-deep);
+    }
+    html.blog[data-theme="dark"] .btn--primary:hover {
+      background: var(--gold-light);
+      color: var(--purple-deep);
+    }
+    html.blog[data-theme="light"] .brand-role {
+      color: var(--text-secondary);
+    }
+    html.blog .nav-list {
+      gap: clamp(16px, 1.7vw, 24px);
+    }
+    .blog-header {
+      padding-block: clamp(3rem, 6vw, 5rem) var(--space-xl);
+      border-bottom: 1px solid var(--rule);
+    }
+    .blog-header__inner {
+      max-width: var(--container-prose);
+    }
+    .blog-header h1 {
+      margin: var(--space-xs) 0 var(--space-md);
+      font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+      line-height: 1.02;
+    }
+    .blog-header .page-hero__lead {
+      margin: 0;
+      max-width: 58ch;
+    }
+    .blog-list-section {
+      border-bottom: 1px solid var(--rule);
+    }
+    .blog-list-section .section__head h2 {
+      margin: var(--space-2xs) 0 0;
+      font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+      line-height: 1.08;
+    }
+    .blog-cover {
+      margin: 0;
+      aspect-ratio: 16 / 10;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      background: var(--bg-tertiary);
+      padding: var(--space-sm);
+      text-align: center;
+    }
+    .blog-cover__label {
+      color: var(--text-secondary);
+      font: 500 .75rem/1.4 var(--font-mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .blog-meta {
+      margin: 0;
+      color: var(--text-secondary);
+      font: 500 .8rem/1.4 var(--font-mono);
+      letter-spacing: .04em;
+    }
+    .blog-card__excerpt {
+      color: var(--text-secondary);
+      font-size: .95rem;
+    }
+    .blog-cta {
+      background: var(--bg-primary);
+    }
+    .blog-cta .cta-band__inner {
+      align-items: center;
+    }
+    .blog-cta h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.06;
+    }
+    .blog-cta .actions {
+      margin-top: var(--space-md);
+    }
+    @media (min-width: 48rem) {
+      .blog-cta .cta-band__inner {
+        grid-template-columns: 1.2fr .8fr;
+      }
+    }
+    @media (max-width: 31.99rem) {
+      .blog-cta .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header" aria-label="Cabecera principal">
+    <div class="container header-inner">
+      <a class="brand" href="../pages/index.html" aria-label="Chusa Fernández, inicio">
+        <span class="brand-name">Chusa Fernández</span>
+        <span class="brand-role">Mentora y consultora de estrategia financiera</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span class="sr-only nav-label">Abrir menú</span>
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="../pages/sobre-mi.html">Sobre mí</a></li>
+          <li><a href="../pages/servicios.html">Servicios</a></li>
+          <li><a href="../pages/cursos.html">Formación</a></li>
+          <li><a href="blog-listado.html" aria-current="page">Blog</a></li>
+          <li><a href="../pages/faq.html">FAQ</a></li>
+          <li><a href="../pages/contacto.html">Contacto</a></li>
+          <li><a href="../pages/diagnostico.html">Mi diagnóstico</a></li>
+          <li><a class="nav-cta" href="../pages/agendar.html">Agendar una conversación</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section blog-header">
+      <div class="container">
+        <div class="blog-header__inner">
+          <p class="eyebrow">Blog editorial</p>
+          <h1>Artículos</h1>
+          <p class="page-hero__lead">Textos de marcador para validar la maqueta editorial del blog. Aquí se mostrarán las publicaciones definitivas con el mismo criterio tipográfico que el resto de la web.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt blog-list-section" aria-labelledby="blog-listado-titulo">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Publicaciones de muestra</p>
+          <h2 id="blog-listado-titulo">Últimos artículos</h2>
+        </div>
+
+        <div class="cards cards--3">
+          <article class="service-card">
+            <figure class="blog-cover" aria-label="Espacio reservado para imagen de portada">
+              <span class="blog-cover__label">Portada · 16:10</span>
+            </figure>
+            <p class="blog-meta"><time datetime="2026-09-14">14 sep 2026</time> · 5 min</p>
+            <h3>Título del artículo de muestra uno</h3>
+            <p class="blog-card__excerpt">Resumen breve de marcador para comprobar el ritmo vertical, la longitud de tres líneas y el contraste sobre la tarjeta.</p>
+            <a href="blog-articulo.html">Leer artículo</a>
+          </article>
+
+          <article class="service-card">
+            <figure class="blog-cover" aria-label="Espacio reservado para imagen de portada">
+              <span class="blog-cover__label">Portada · 16:10</span>
+            </figure>
+            <p class="blog-meta"><time datetime="2026-09-02">02 sep 2026</time> · 4 min</p>
+            <h3>Título del artículo de muestra dos</h3>
+            <p class="blog-card__excerpt">Texto provisional sin contenido definitivo del cliente. Sirve para revisar la alineación de titulares y enlaces en el grid.</p>
+            <a href="blog-articulo.html">Leer artículo</a>
+          </article>
+
+          <article class="service-card">
+            <figure class="blog-cover" aria-label="Espacio reservado para imagen de portada">
+              <span class="blog-cover__label">Portada · 16:10</span>
+            </figure>
+            <p class="blog-meta"><time datetime="2026-08-19">19 ago 2026</time> · 6 min</p>
+            <h3>Título del artículo de muestra tres</h3>
+            <p class="blog-card__excerpt">Extracto de marcador para validar el comportamiento en móvil a 390 px y en escritorio a 1280 px sin desbordamientos.</p>
+            <a href="blog-articulo.html">Leer artículo</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band blog-cta" aria-labelledby="blog-cta-titulo">
+      <div class="container cta-band__inner">
+        <div>
+          <p class="eyebrow">Siguiente paso</p>
+          <h2 id="blog-cta-titulo">¿Quieres revisar tus números con claridad?</h2>
+        </div>
+        <div>
+          <p>Bloque de cierre de muestra con una única acción principal en la vista.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="../pages/agendar.html">Agendar una conversación</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-nav-grid">
+        <div class="footer-brand">
+          <span class="brand-name">Chusa Fernández</span>
+          <p>Mentora, formadora y consultora financiera independiente.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Navegación</h2>
+          <nav aria-label="Navegación del pie">
+            <a href="../pages/sobre-mi.html">Sobre mí</a>
+            <a href="../pages/servicios.html">Servicios</a>
+            <a href="../pages/cursos.html">Formación</a>
+            <a href="blog-listado.html" aria-current="page">Blog</a>
+            <a href="../pages/faq.html">FAQ</a>
+            <a href="../pages/contacto.html">Contacto</a>
+            <a href="../pages/agendar.html">Agendar sesión</a>
+          </nav>
+        </div>
+        <div class="footer-col">
+          <h2>Recursos</h2>
+          <nav aria-label="Recursos">
+            <a href="../pages/lead-magnet.html">Diagnóstico gratuito</a>
+            <a href="../pages/diagnostico.html">Test online</a>
+            <a href="../pages/infoproducto.html">Finanzas Sin Sustos</a>
+          </nav>
+        </div>
+        <div class="footer-col">
+          <h2>Contacto</h2>
+          <address>
+            <a href="mailto:info@chusafernandez.es">info@chusafernandez.es</a>
+            <a href="tel:+34616671203">616 671 203</a>
+          </address>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>© 2026 Chusa Fernández · Oviedo, Asturias</span>
+        <span class="footer-claim">Del caos a la claridad. De la claridad, a la libertad.</span>
+      </div>
+      <p class="footer-disclaimer">Esto no es asesoramiento financiero. Es educación y acompañamiento estratégico. Chusa Fernández Villamil no es asesora registrada ante la CNMV ni recomienda productos de inversión. Las decisiones sobre tu dinero son siempre tuyas.</p>
+    </div>
+  </footer>
+  <script src="../pages/assets/js/alquimia.js"></script>
+</body>
+
+</html>

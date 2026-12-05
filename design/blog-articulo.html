@@ -1,0 +1,387 @@
+<!doctype html>
+<html class="blog" lang="es" data-theme="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Título del artículo de muestra uno · Blog | Chusa Fernández</title>
+  <meta name="description" content="Maqueta editorial de artículo del blog de Chusa Fernández. Textos de marcador para revisión de diseño.">
+  <script>
+    (function () {
+      var mode = new URLSearchParams(window.location.search).get('theme');
+      if (mode === 'light' || mode === 'dark') {
+        document.documentElement.setAttribute('data-theme', mode);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../pages/assets/css/alquimia.css">
+  <style>
+    /* Ajustes mínimos del blog usando únicamente tokens de alquimia.css */
+    html.blog[data-theme="dark"] {
+      --text-primary: #F4EFE6;
+      --ink: var(--text-primary);
+      --rule: var(--neutral-500);
+    }
+    html.blog[data-theme="dark"] .brand-role,
+    html.blog[data-theme="dark"] .blog-meta,
+    html.blog[data-theme="dark"] .blog-cover__label,
+    html.blog[data-theme="dark"] .blog-cover__caption {
+      color: var(--text-secondary);
+    }
+    html.blog[data-theme="dark"] .nav-list a {
+      color: var(--text-secondary);
+    }
+    html.blog[data-theme="dark"] .nav-list a:hover,
+    html.blog[data-theme="dark"] .nav-list a[aria-current="page"] {
+      color: var(--gold-primary);
+    }
+    html.blog[data-theme="dark"] .nav-list .nav-cta {
+      background: var(--gold-primary);
+      border-color: var(--gold-primary);
+      color: var(--purple-deep);
+    }
+    html.blog[data-theme="dark"] .nav-list .nav-cta:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+      color: var(--purple-deep);
+    }
+    html.blog[data-theme="dark"] .nav-toggle:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+    }
+    html.blog[data-theme="dark"] .service-card {
+      background: var(--bg-primary);
+      border-color: var(--neutral-500);
+    }
+    html.blog[data-theme="dark"] .service-card > a:last-child:hover,
+    html.blog[data-theme="dark"] .blog-back:hover {
+      color: var(--gold-light);
+    }
+    html.blog[data-theme="dark"] .btn--primary {
+      background: var(--gold-primary);
+      color: var(--purple-deep);
+    }
+    html.blog[data-theme="dark"] .btn--primary:hover {
+      background: var(--gold-light);
+      color: var(--purple-deep);
+    }
+    html.blog[data-theme="light"] .brand-role {
+      color: var(--text-secondary);
+    }
+    html.blog .nav-list {
+      gap: clamp(16px, 1.7vw, 24px);
+    }
+    .blog-article {
+      padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--space-2xl);
+      border-bottom: 1px solid var(--rule);
+    }
+    .blog-article__shell {
+      max-width: var(--container-prose);
+      margin-inline: auto;
+    }
+    .blog-back {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3xs);
+      min-height: 44px;
+      margin-bottom: var(--space-md);
+      color: var(--gold-primary);
+      font-size: .875rem;
+      font-weight: 600;
+      letter-spacing: .03em;
+      text-decoration: none;
+    }
+    .blog-back:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .blog-article__header h1 {
+      margin: var(--space-xs) 0 var(--space-md);
+      font-size: clamp(2.25rem, 5vw, 3.6rem);
+      line-height: 1.04;
+      letter-spacing: -.03em;
+    }
+    .blog-article__header .page-hero__lead {
+      margin: 0 0 var(--space-md);
+      color: var(--text-secondary);
+    }
+    .blog-meta {
+      margin: 0;
+      color: var(--text-secondary);
+      font: 500 .8rem/1.5 var(--font-mono);
+      letter-spacing: .04em;
+    }
+    .blog-cover-figure {
+      margin: var(--space-xl) 0;
+    }
+    .blog-cover {
+      margin: 0;
+      aspect-ratio: 16 / 10;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      background: var(--bg-tertiary);
+      padding: var(--space-sm);
+      text-align: center;
+    }
+    .blog-cover--article {
+      aspect-ratio: 16 / 9;
+    }
+    .blog-cover__label {
+      color: var(--text-secondary);
+      font: 500 .75rem/1.4 var(--font-mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .blog-cover__caption {
+      margin-top: var(--space-xs);
+      color: var(--text-secondary);
+      font-size: .85rem;
+    }
+    .blog-article__body {
+      max-width: var(--container-prose);
+    }
+    .blog-article__body > * {
+      margin: 0;
+    }
+    .blog-article__body > * + * {
+      margin-block-start: var(--space-md);
+    }
+    .blog-article__body p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+    .blog-article__body h2 {
+      margin-block-start: var(--space-xl);
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      line-height: 1.12;
+      letter-spacing: -.02em;
+    }
+    .blog-article__body ul {
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .blog-article__body .quote {
+      margin-block: var(--space-lg);
+      border-radius: var(--radius-sm);
+    }
+    .blog-article__body .quote blockquote {
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      line-height: 1.28;
+    }
+    .blog-latest {
+      border-bottom: 1px solid var(--rule);
+    }
+    .blog-latest .section__head h2 {
+      margin: var(--space-2xs) 0 0;
+      font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+      line-height: 1.08;
+    }
+    .blog-card__excerpt {
+      color: var(--text-secondary);
+      font-size: .95rem;
+    }
+    .blog-cta {
+      background: var(--bg-primary);
+    }
+    .blog-cta .cta-band__inner {
+      align-items: center;
+    }
+    .blog-cta h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.06;
+    }
+    .blog-cta .actions {
+      margin-top: var(--space-md);
+    }
+    @media (min-width: 48rem) {
+      .blog-cta .cta-band__inner {
+        grid-template-columns: 1.2fr .8fr;
+      }
+    }
+    @media (max-width: 31.99rem) {
+      .blog-cta .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header" aria-label="Cabecera principal">
+    <div class="container header-inner">
+      <a class="brand" href="../pages/index.html" aria-label="Chusa Fernández, inicio">
+        <span class="brand-name">Chusa Fernández</span>
+        <span class="brand-role">Mentora y consultora de estrategia financiera</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span class="sr-only nav-label">Abrir menú</span>
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="../pages/sobre-mi.html">Sobre mí</a></li>
+          <li><a href="../pages/servicios.html">Servicios</a></li>
+          <li><a href="../pages/cursos.html">Formación</a></li>
+          <li><a href="blog-listado.html" aria-current="page">Blog</a></li>
+          <li><a href="../pages/faq.html">FAQ</a></li>
+          <li><a href="../pages/contacto.html">Contacto</a></li>
+          <li><a href="../pages/diagnostico.html">Mi diagnóstico</a></li>
+          <li><a class="nav-cta" href="../pages/agendar.html">Agendar una conversación</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="section blog-article">
+      <div class="container">
+        <div class="blog-article__shell">
+          <a class="blog-back" href="blog-listado.html">← Volver al blog</a>
+
+          <header class="blog-article__header">
+            <p class="eyebrow">Artículo de muestra</p>
+            <h1>Título del artículo de muestra uno</h1>
+            <p class="page-hero__lead">Entradilla de marcador para evaluar la jerarquía tipográfica entre titular, resumen de apertura y cuerpo de lectura en una columna máxima de 680 px.</p>
+            <p class="blog-meta"><time datetime="2026-09-14">14 de septiembre de 2026</time> · Por Chusa Fernández · 5 min de lectura</p>
+          </header>
+
+          <figure class="blog-cover-figure">
+            <div class="blog-cover blog-cover--article" role="img" aria-label="Espacio reservado para imagen de portada del artículo">
+              <span class="blog-cover__label">Imagen de portada · 16:9</span>
+            </div>
+            <figcaption class="blog-cover__caption">Pie de imagen de marcador. Proporción fija 16:9 sin fotografías inventadas.</figcaption>
+          </figure>
+
+          <div class="blog-article__body prose">
+            <p>Este párrafo es texto de marcador para revisar la legibilidad de la columna de lectura. El ancho se limita a 680 px (42,5 rem) para mantener una medida editorial cómoda tanto en pantalla de escritorio como en móvil.</p>
+            <p>Segundo párrafo provisional que simula el desarrollo inicial de un artículo. No contiene redacción definitiva del cliente; su función es validar interlineado, márgenes verticales y contraste en modo oscuro canónico y modo claro.</p>
+
+            <h2>Subtítulo de sección de muestra</h2>
+            <p>Bloque de desarrollo con subtítulo en Cormorant Garamond y cuerpo en Inter. Los enlaces dentro del texto utilizan el acento dorado del sistema, como este <a href="blog-listado.html">enlace de marcador al listado</a>, reservado a acciones y navegación.</p>
+            <ul>
+              <li>Primer punto de marcador para comprobar el espaciado de listas dentro del cuerpo editorial.</li>
+              <li>Segundo punto de marcador que verifica el salto de línea en pantallas de 390 px.</li>
+              <li>Tercer punto de marcador para validar contraste y alineación tipográfica.</li>
+            </ul>
+
+            <figure class="quote">
+              <blockquote>«Cita editorial de marcador para comprobar el ritmo visual del componente de cita dentro de un artículo largo.»</blockquote>
+              <figcaption>— Nota de marcador · Maqueta del blog</figcaption>
+            </figure>
+
+            <h2>Segundo subtítulo de muestra</h2>
+            <p>Párrafo de cierre provisional antes del bloque de últimos artículos. El diseño mantiene la sobriedad editorial del sistema Alquimia sin elementos accesorios ni distracciones laterales.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="section section--alt blog-latest" aria-labelledby="ultimos-articulos-titulo">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Seguir leyendo</p>
+          <h2 id="ultimos-articulos-titulo">Últimos artículos</h2>
+        </div>
+
+        <div class="cards cards--3">
+          <article class="service-card">
+            <figure class="blog-cover" aria-label="Espacio reservado para imagen de portada">
+              <span class="blog-cover__label">Portada · 16:10</span>
+            </figure>
+            <p class="blog-meta"><time datetime="2026-09-02">02 sep 2026</time> · 4 min</p>
+            <h3>Título del artículo de muestra dos</h3>
+            <p class="blog-card__excerpt">Texto provisional de marcador para validar el bloque final de últimos artículos en tres columnas.</p>
+            <a href="blog-articulo.html">Leer artículo</a>
+          </article>
+
+          <article class="service-card">
+            <figure class="blog-cover" aria-label="Espacio reservado para imagen de portada">
+              <span class="blog-cover__label">Portada · 16:10</span>
+            </figure>
+            <p class="blog-meta"><time datetime="2026-08-19">19 ago 2026</time> · 6 min</p>
+            <h3>Título del artículo de muestra tres</h3>
+            <p class="blog-card__excerpt">Extracto de marcador sin contenido definitivo. Comprueba la coherencia con las tarjetas del listado.</p>
+            <a href="blog-articulo.html">Leer artículo</a>
+          </article>
+
+          <article class="service-card">
+            <figure class="blog-cover" aria-label="Espacio reservado para imagen de portada">
+              <span class="blog-cover__label">Portada · 16:10</span>
+            </figure>
+            <p class="blog-meta"><time datetime="2026-08-05">05 ago 2026</time> · 5 min</p>
+            <h3>Título del artículo de muestra cuatro</h3>
+            <p class="blog-card__excerpt">Tercera tarjeta de marcador en el bloque inferior para cerrar la maqueta de lectura con continuidad.</p>
+            <a href="blog-articulo.html">Leer artículo</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band blog-cta" aria-labelledby="articulo-cta-titulo">
+      <div class="container cta-band__inner">
+        <div>
+          <p class="eyebrow">Siguiente paso</p>
+          <h2 id="articulo-cta-titulo">¿Quieres trabajar tus finanzas con método?</h2>
+        </div>
+        <div>
+          <p>Bloque de cierre de muestra con una única acción principal en la vista.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="../pages/agendar.html">Agendar una conversación</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-nav-grid">
+        <div class="footer-brand">
+          <span class="brand-name">Chusa Fernández</span>
+          <p>Mentora, formadora y consultora financiera independiente.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Navegación</h2>
+          <nav aria-label="Navegación del pie">
+            <a href="../pages/sobre-mi.html">Sobre mí</a>
+            <a href="../pages/servicios.html">Servicios</a>
+            <a href="../pages/cursos.html">Formación</a>
+            <a href="blog-listado.html" aria-current="page">Blog</a>
+            <a href="../pages/faq.html">FAQ</a>
+            <a href="../pages/contacto.html">Contacto</a>
+            <a href="../pages/agendar.html">Agendar sesión</a>
+          </nav>
+        </div>
+        <div class="footer-col">
+          <h2>Recursos</h2>
+          <nav aria-label="Recursos">
+            <a href="../pages/lead-magnet.html">Diagnóstico gratuito</a>
+            <a href="../pages/diagnostico.html">Test online</a>
+            <a href="../pages/infoproducto.html">Finanzas Sin Sustos</a>
+          </nav>
+        </div>
+        <div class="footer-col">
+          <h2>Contacto</h2>
+          <address>
+            <a href="mailto:info@chusafernandez.es">info@chusafernandez.es</a>
+            <a href="tel:+34616671203">616 671 203</a>
+          </address>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>© 2026 Chusa Fernández · Oviedo, Asturias</span>
+        <span class="footer-claim">Del caos a la claridad. De la claridad, a la libertad.</span>
+      </div>
+      <p class="footer-disclaimer">Esto no es asesoramiento financiero. Es educación y acompañamiento estratégico. Chusa Fernández Villamil no es asesora registrada ante la CNMV ni recomienda productos de inversión. Las decisiones sobre tu dinero son siempre tuyas.</p>
+    </div>
+  </footer>
+  <script src="../pages/assets/js/alquimia.js"></script>
+</body>
+
+</html>
