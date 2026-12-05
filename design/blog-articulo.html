@@ -482,7 +482,7 @@
         overflow-x: visible;
       }
       .blog-post-nav {
-        grid-template-columns: 1fr auto 1fr;
+        grid-template-columns: 1fr 1fr;
       }
       .blog-post-nav__link--next {
         text-align: right;
@@ -499,6 +499,22 @@
         text-align: center;
       }
     }
+      /* Minimalista: categorías como texto, navegación sin cajas */
+    .blog-toolbar { padding-block: var(--space-sm); background: transparent; }
+    .blog-categories { gap: var(--space-md); }
+    .blog-chip, .blog-chip:hover, .blog-chip[aria-current="page"], .blog-chip--active,
+    html.blog[data-theme="dark"] .blog-chip[aria-current="page"], html.blog[data-theme="dark"] .blog-chip--active {
+      min-height: 44px; padding: 0; border: 0; border-radius: 0; background: transparent;
+      border-bottom: 1px solid transparent; color: var(--text-secondary); font-weight: 500; font-size: .875rem;
+    }
+    .blog-chip:hover { color: var(--gold-primary); }
+    html.blog[data-theme="dark"] .blog-chip:hover { color: var(--gold-light); }
+    .blog-chip[aria-current="page"], .blog-chip--active,
+    html.blog[data-theme="dark"] .blog-chip[aria-current="page"], html.blog[data-theme="dark"] .blog-chip--active {
+      color: var(--text-primary); border-bottom-color: var(--gold-primary); font-weight: 600;
+    }
+    .blog-post-nav { justify-content: space-between; }
+    .blog-post-nav__link, .blog-post-nav__link:hover { border: 0; background: transparent; padding-inline: 0; }
   </style>
 </head>
 
@@ -548,18 +564,8 @@
       </div>
     </header>
 
-    <section class="blog-toolbar" aria-label="Buscar y filtrar artículos del blog">
+    <section class="blog-toolbar" aria-label="Categorías del blog">
       <div class="container blog-toolbar__inner">
-        <form class="blog-search" action="blog-listado.html" method="get" role="search" aria-label="Buscar en el blog">
-          <label class="blog-search__label" for="blog-search-input">Buscar en el blog</label>
-          <div class="blog-search__row">
-            <input id="blog-search-input" class="blog-search__input" type="search" name="q" placeholder="Buscar artículos por tema o palabra clave…" autocomplete="off">
-            <button class="blog-search__btn" type="submit">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <span>Buscar</span>
-            </button>
-          </div>
-        </form>
 
         <nav class="blog-categories" aria-label="Categorías del blog">
           <a class="blog-chip" href="blog-listado.html">Todas</a>
@@ -600,7 +606,6 @@
               <span class="blog-post-nav__eyebrow">← Artículo anterior</span>
               <span class="blog-post-nav__title">Título del artículo de muestra anterior</span>
             </a>
-            <a class="blog-post-nav__back" href="blog-listado.html">Volver al blog</a>
             <a class="blog-post-nav__link blog-post-nav__link--next" href="blog-articulo.html">
               <span class="blog-post-nav__eyebrow">Siguiente →</span>
               <span class="blog-post-nav__title">Título del artículo de muestra dos</span>
