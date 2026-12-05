@@ -320,28 +320,28 @@
       text-transform: uppercase;
     }
     .blog-card__top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-2xs);
+      display: grid;
+      justify-items: start;
+      gap: .4rem;
     }
     .blog-cat-tag {
       display: inline-flex;
       align-items: center;
-      padding: .2rem .55rem;
-      border: 1px solid var(--rule);
-      border-radius: var(--radius-sm);
-      background: var(--bg-secondary);
-      color: var(--text-secondary);
-      font-size: .72rem;
+      gap: .5rem;
+      color: var(--gold-primary);
+      font-size: .7rem;
       font-weight: 600;
-      letter-spacing: .06em;
+      letter-spacing: .14em;
       text-transform: uppercase;
     }
+    .blog-cat-tag::before {
+      content: "";
+      flex: 0 0 1.25rem;
+      height: 1px;
+      background: currentColor;
+    }
     html.blog[data-theme="dark"] .blog-cat-tag {
-      background: var(--bg-secondary);
-      border-color: var(--neutral-500);
+      color: var(--gold-light);
     }
     .blog-meta {
       margin: 0;

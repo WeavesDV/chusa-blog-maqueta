@@ -335,18 +335,29 @@
       letter-spacing: .08em;
       text-transform: uppercase;
     }
-    .blog-card__cat {
-      justify-self: start;
+    .blog-card__top {
+      display: grid;
+      justify-items: start;
+      gap: .4rem;
+    }
+    .blog-cat-tag {
       display: inline-flex;
       align-items: center;
-      padding: .2rem .55rem;
-      border: 1px solid var(--gold-primary);
-      border-radius: var(--radius-sm);
+      gap: .5rem;
       color: var(--gold-primary);
       font-size: .7rem;
       font-weight: 600;
-      letter-spacing: .08em;
+      letter-spacing: .14em;
       text-transform: uppercase;
+    }
+    .blog-cat-tag::before {
+      content: "";
+      flex: 0 0 1.25rem;
+      height: 1px;
+      background: currentColor;
+    }
+    html.blog[data-theme="dark"] .blog-cat-tag {
+      color: var(--gold-light);
     }
     .blog-article__body {
       max-width: var(--container-prose);
@@ -636,8 +647,10 @@
             <figure class="blog-cover" aria-label="Espacio reservado para imagen de portada">
               <span class="blog-cover__label">Portada · 16:10</span>
             </figure>
-            <span class="blog-card__cat">Finanzas personales</span>
-            <p class="blog-meta"><time datetime="2026-09-02">02 sep 2026</time> · 4 min</p>
+            <div class="blog-card__top">
+              <span class="blog-cat-tag">Finanzas personales</span>
+              <p class="blog-meta"><time datetime="2026-09-02">02 sep 2026</time> · 4 min</p>
+            </div>
             <h3>Título del artículo de muestra dos</h3>
             <p class="blog-card__excerpt">Texto provisional de marcador para validar el bloque final de últimos artículos en tres columnas.</p>
             <a href="blog-articulo.html">Leer artículo</a>
@@ -647,8 +660,10 @@
             <figure class="blog-cover" aria-label="Espacio reservado para imagen de portada">
               <span class="blog-cover__label">Portada · 16:10</span>
             </figure>
-            <span class="blog-card__cat">Negocio y tarifas</span>
-            <p class="blog-meta"><time datetime="2026-08-19">19 ago 2026</time> · 6 min</p>
+            <div class="blog-card__top">
+              <span class="blog-cat-tag">Negocio y tarifas</span>
+              <p class="blog-meta"><time datetime="2026-08-19">19 ago 2026</time> · 6 min</p>
+            </div>
             <h3>Título del artículo de muestra tres</h3>
             <p class="blog-card__excerpt">Extracto de marcador sin contenido definitivo. Comprueba la coherencia con las tarjetas del listado.</p>
             <a href="blog-articulo.html">Leer artículo</a>
@@ -658,8 +673,10 @@
             <figure class="blog-cover" aria-label="Espacio reservado para imagen de portada">
               <span class="blog-cover__label">Portada · 16:10</span>
             </figure>
-            <span class="blog-card__cat">Mentalidad y método</span>
-            <p class="blog-meta"><time datetime="2026-08-05">05 ago 2026</time> · 5 min</p>
+            <div class="blog-card__top">
+              <span class="blog-cat-tag">Mentalidad y método</span>
+              <p class="blog-meta"><time datetime="2026-08-05">05 ago 2026</time> · 5 min</p>
+            </div>
             <h3>Título del artículo de muestra cuatro</h3>
             <p class="blog-card__excerpt">Tercera tarjeta de marcador en el bloque inferior para cerrar la maqueta de lectura con continuidad.</p>
             <a href="blog-articulo.html">Leer artículo</a>
