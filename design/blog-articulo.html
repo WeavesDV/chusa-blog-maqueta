@@ -55,7 +55,7 @@
       border-color: var(--neutral-500);
     }
     html.blog[data-theme="dark"] .service-card > a:last-child:hover,
-    html.blog[data-theme="dark"] .blog-back:hover {
+    html.blog[data-theme="dark"] .blog-post-nav__link:hover .blog-post-nav__title {
       color: var(--gold-light);
     }
     html.blog[data-theme="dark"] .btn--primary {
@@ -72,48 +72,251 @@
     html.blog .nav-list {
       gap: clamp(16px, 1.7vw, 24px);
     }
+
+    /* Hero del artículo con imagen y overlay plano AA */
+    .blog-post-hero {
+      position: relative;
+      overflow: clip;
+      background: var(--purple-deep);
+      color: #F4EFE6;
+      border-bottom: 1px solid var(--rule);
+    }
+    .blog-post-hero__media {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+    }
+    .blog-post-hero__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% 24%;
+    }
+    .blog-post-hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(37, 29, 51, .82);
+    }
+    .blog-post-hero__inner {
+      position: relative;
+      z-index: 1;
+      padding-block: clamp(2.5rem, 6vw, 4.75rem);
+    }
+    .blog-post-hero__content {
+      max-width: var(--container-prose);
+      margin-inline: auto;
+    }
+    .blog-post-hero__top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs) var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .blog-post-hero__back {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3xs);
+      min-height: 44px;
+      color: #E5D4A1;
+      font-size: .875rem;
+      font-weight: 600;
+      letter-spacing: .03em;
+      text-decoration: none;
+    }
+    .blog-post-hero__back:hover {
+      color: #F4EFE6;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .blog-post-hero__category {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: .25rem .7rem;
+      border: 1px solid #C9A961;
+      border-radius: var(--radius-sm);
+      background: rgba(37, 29, 51, .9);
+      color: #E5D4A1;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .blog-post-hero h1 {
+      margin: 0 0 var(--space-sm);
+      color: #F4EFE6;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.04;
+      letter-spacing: -.025em;
+    }
+    .blog-post-hero__lead {
+      margin: 0 0 var(--space-md);
+      color: #D4CCDF;
+      font-size: clamp(1rem, 1.8vw, 1.125rem);
+      line-height: 1.6;
+      max-width: 60ch;
+    }
+    .blog-post-hero__meta {
+      margin: 0;
+      color: #D4CCDF;
+      font: 500 .8rem/1.5 var(--font-mono);
+      letter-spacing: .04em;
+    }
+
+    /* Barra bajo cabecera: buscador + chips de categoría */
+    .blog-toolbar {
+      padding-block: var(--space-md);
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--rule);
+    }
+    .blog-toolbar__inner {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .blog-search {
+      display: grid;
+      gap: var(--space-2xs);
+    }
+    .blog-search__label {
+      font-size: .8125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .blog-search__row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2xs);
+      align-items: stretch;
+    }
+    .blog-search__input {
+      flex: 1 1 14rem;
+      min-width: 0;
+      min-height: 44px;
+      padding: .55rem .85rem;
+      border: 1px solid var(--neutral-500);
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: .9375rem;
+    }
+    .blog-search__input::placeholder {
+      color: var(--text-muted);
+    }
+    html.blog[data-theme="dark"] .blog-search__input::placeholder {
+      color: var(--text-secondary);
+    }
+    .blog-search__input:focus {
+      border-color: var(--gold-primary);
+      outline: 2px solid var(--gold-primary);
+      outline-offset: 2px;
+    }
+    .blog-search__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-3xs);
+      min-height: 44px;
+      padding: .6rem 1.25rem;
+      border: 1px solid var(--gold-primary);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--gold-primary);
+      font-size: .875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+    .blog-search__btn:hover {
+      background: var(--gold-primary);
+      color: #F7F2E9;
+    }
+    html.blog[data-theme="dark"] .blog-search__btn {
+      color: var(--gold-light);
+      border-color: var(--gold-primary);
+    }
+    html.blog[data-theme="dark"] .blog-search__btn:hover {
+      background: var(--gold-primary);
+      color: var(--purple-deep);
+    }
+    .blog-search__btn .icon {
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+
+    .blog-categories {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2xs);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      padding-block: 2px;
+      max-width: 100%;
+    }
+    .blog-chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: .4rem .9rem;
+      border: 1px solid var(--neutral-500);
+      border-radius: var(--radius-sm);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: .84rem;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 200ms ease, color 200ms ease, background 200ms ease;
+    }
+    .blog-chip:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+    }
+    html.blog[data-theme="dark"] .blog-chip:hover {
+      color: var(--gold-light);
+    }
+    .blog-chip[aria-current="page"],
+    .blog-chip--active {
+      border-color: var(--gold-primary);
+      background: var(--gold-primary);
+      color: #F7F2E9;
+      font-weight: 600;
+    }
+    .blog-chip[aria-current="page"]:hover,
+    .blog-chip--active:hover {
+      background: var(--gold-dark);
+      border-color: var(--gold-dark);
+      color: #F7F2E9;
+    }
+    html.blog[data-theme="dark"] .blog-chip[aria-current="page"],
+    html.blog[data-theme="dark"] .blog-chip--active {
+      background: var(--gold-primary);
+      border-color: var(--gold-primary);
+      color: var(--purple-deep);
+    }
+    html.blog[data-theme="dark"] .blog-chip[aria-current="page"]:hover,
+    html.blog[data-theme="dark"] .blog-chip--active:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+      color: var(--purple-deep);
+    }
+
     .blog-article {
-      padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--space-2xl);
+      padding-block: clamp(2.25rem, 5vw, 4rem) var(--space-2xl);
       border-bottom: 1px solid var(--rule);
     }
     .blog-article__shell {
       max-width: var(--container-prose);
       margin-inline: auto;
     }
-    .blog-back {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-3xs);
-      min-height: 44px;
-      margin-bottom: var(--space-md);
-      color: var(--gold-primary);
-      font-size: .875rem;
-      font-weight: 600;
-      letter-spacing: .03em;
-      text-decoration: none;
-    }
-    .blog-back:hover {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-    .blog-article__header h1 {
-      margin: var(--space-xs) 0 var(--space-md);
-      font-size: clamp(2.25rem, 5vw, 3.6rem);
-      line-height: 1.04;
-      letter-spacing: -.03em;
-    }
-    .blog-article__header .page-hero__lead {
-      margin: 0 0 var(--space-md);
-      color: var(--text-secondary);
-    }
     .blog-meta {
       margin: 0;
       color: var(--text-secondary);
       font: 500 .8rem/1.5 var(--font-mono);
       letter-spacing: .04em;
-    }
-    .blog-cover-figure {
-      margin: var(--space-xl) 0;
     }
     .blog-cover {
       margin: 0;
@@ -126,19 +329,24 @@
       padding: var(--space-sm);
       text-align: center;
     }
-    .blog-cover--article {
-      aspect-ratio: 16 / 9;
-    }
     .blog-cover__label {
       color: var(--text-secondary);
       font: 500 .75rem/1.4 var(--font-mono);
       letter-spacing: .08em;
       text-transform: uppercase;
     }
-    .blog-cover__caption {
-      margin-top: var(--space-xs);
-      color: var(--text-secondary);
-      font-size: .85rem;
+    .blog-card__cat {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      padding: .2rem .55rem;
+      border: 1px solid var(--gold-primary);
+      border-radius: var(--radius-sm);
+      color: var(--gold-primary);
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
     }
     .blog-article__body {
       max-width: var(--container-prose);
@@ -172,6 +380,74 @@
       font-size: clamp(1.35rem, 3vw, 1.85rem);
       line-height: 1.28;
     }
+
+    /* Navegación al final del artículo */
+    .blog-post-nav {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--rule);
+      display: grid;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .blog-post-nav__link {
+      display: grid;
+      gap: var(--space-3xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      background: var(--bg-secondary);
+      text-decoration: none;
+      transition: border-color 200ms ease;
+    }
+    .blog-post-nav__link:hover {
+      border-color: var(--gold-primary);
+    }
+    .blog-post-nav__eyebrow {
+      color: var(--gold-primary);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    html.blog[data-theme="dark"] .blog-post-nav__eyebrow {
+      color: var(--gold-light);
+    }
+    .blog-post-nav__title {
+      color: var(--text-primary);
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+    .blog-post-nav__back {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: .6rem 1.15rem;
+      border: 1px solid var(--gold-primary);
+      border-radius: var(--radius-sm);
+      color: var(--gold-primary);
+      font-size: .875rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 200ms ease, color 200ms ease;
+    }
+    .blog-post-nav__back:hover {
+      background: var(--gold-primary);
+      color: #F7F2E9;
+    }
+    html.blog[data-theme="dark"] .blog-post-nav__back {
+      color: var(--gold-light);
+    }
+    html.blog[data-theme="dark"] .blog-post-nav__back:hover {
+      background: var(--gold-primary);
+      color: var(--purple-deep);
+    }
+
     .blog-latest {
       border-bottom: 1px solid var(--rule);
     }
@@ -198,11 +474,26 @@
       margin-top: var(--space-md);
     }
     @media (min-width: 48rem) {
+      .blog-toolbar__inner {
+        gap: var(--space-sm);
+      }
+      .blog-categories {
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+      .blog-post-nav {
+        grid-template-columns: 1fr auto 1fr;
+      }
+      .blog-post-nav__link--next {
+        text-align: right;
+      }
       .blog-cta .cta-band__inner {
         grid-template-columns: 1.2fr .8fr;
       }
     }
     @media (max-width: 31.99rem) {
+      .blog-search__btn,
+      .blog-post-nav__back,
       .blog-cta .btn {
         width: 100%;
         text-align: center;
@@ -239,25 +530,50 @@
   </header>
 
   <main id="main">
+    <header class="blog-post-hero">
+      <figure class="blog-post-hero__media" aria-hidden="true">
+        <img src="img/hero-1280.webp" alt="" width="1280" height="720">
+      </figure>
+      <div class="blog-post-hero__overlay" aria-hidden="true"></div>
+      <div class="container blog-post-hero__inner">
+        <div class="blog-post-hero__content">
+          <div class="blog-post-hero__top">
+            <a class="blog-post-hero__back" href="blog-listado.html">← Volver al blog</a>
+            <span class="blog-post-hero__category">Estrategia financiera</span>
+          </div>
+          <h1>Título del artículo de muestra uno</h1>
+          <p class="blog-post-hero__lead">Entradilla de marcador para evaluar la jerarquía tipográfica entre titular, resumen de apertura y cuerpo de lectura en una columna máxima de 680 px.</p>
+          <p class="blog-post-hero__meta"><time datetime="2026-09-14">14 de septiembre de 2026</time> · Por Chusa Fernández · 5 min de lectura</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="blog-toolbar" aria-label="Buscar y filtrar artículos del blog">
+      <div class="container blog-toolbar__inner">
+        <form class="blog-search" action="blog-listado.html" method="get" role="search" aria-label="Buscar en el blog">
+          <label class="blog-search__label" for="blog-search-input">Buscar en el blog</label>
+          <div class="blog-search__row">
+            <input id="blog-search-input" class="blog-search__input" type="search" name="q" placeholder="Buscar artículos por tema o palabra clave…" autocomplete="off">
+            <button class="blog-search__btn" type="submit">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <span>Buscar</span>
+            </button>
+          </div>
+        </form>
+
+        <nav class="blog-categories" aria-label="Categorías del blog">
+          <a class="blog-chip" href="blog-listado.html">Todas</a>
+          <a class="blog-chip blog-chip--active" href="blog-listado.html?categoria=estrategia-financiera" aria-current="page">Estrategia financiera</a>
+          <a class="blog-chip" href="blog-listado.html?categoria=finanzas-personales">Finanzas personales</a>
+          <a class="blog-chip" href="blog-listado.html?categoria=negocio-y-tarifas">Negocio y tarifas</a>
+          <a class="blog-chip" href="blog-listado.html?categoria=mentalidad-y-metodo">Mentalidad y método</a>
+        </nav>
+      </div>
+    </section>
+
     <article class="section blog-article">
       <div class="container">
         <div class="blog-article__shell">
-          <a class="blog-back" href="blog-listado.html">← Volver al blog</a>
-
-          <header class="blog-article__header">
-            <p class="eyebrow">Artículo de muestra</p>
-            <h1>Título del artículo de muestra uno</h1>
-            <p class="page-hero__lead">Entradilla de marcador para evaluar la jerarquía tipográfica entre titular, resumen de apertura y cuerpo de lectura en una columna máxima de 680 px.</p>
-            <p class="blog-meta"><time datetime="2026-09-14">14 de septiembre de 2026</time> · Por Chusa Fernández · 5 min de lectura</p>
-          </header>
-
-          <figure class="blog-cover-figure">
-            <div class="blog-cover blog-cover--article" role="img" aria-label="Espacio reservado para imagen de portada del artículo">
-              <span class="blog-cover__label">Imagen de portada · 16:9</span>
-            </div>
-            <figcaption class="blog-cover__caption">Pie de imagen de marcador. Proporción fija 16:9 sin fotografías inventadas.</figcaption>
-          </figure>
-
           <div class="blog-article__body prose">
             <p>Este párrafo es texto de marcador para revisar la legibilidad de la columna de lectura. El ancho se limita a 680 px (42,5 rem) para mantener una medida editorial cómoda tanto en pantalla de escritorio como en móvil.</p>
             <p>Segundo párrafo provisional que simula el desarrollo inicial de un artículo. No contiene redacción definitiva del cliente; su función es validar interlineado, márgenes verticales y contraste en modo oscuro canónico y modo claro.</p>
@@ -276,8 +592,20 @@
             </figure>
 
             <h2>Segundo subtítulo de muestra</h2>
-            <p>Párrafo de cierre provisional antes del bloque de últimos artículos. El diseño mantiene la sobriedad editorial del sistema Alquimia sin elementos accesorios ni distracciones laterales.</p>
+            <p>Párrafo de cierre provisional antes de la navegación de artículos y el bloque de últimos artículos. El diseño mantiene la sobriedad editorial del sistema Alquimia sin elementos accesorios ni distracciones laterales.</p>
           </div>
+
+          <nav class="blog-post-nav" aria-label="Navegación entre artículos">
+            <a class="blog-post-nav__link blog-post-nav__link--prev" href="blog-articulo.html">
+              <span class="blog-post-nav__eyebrow">← Artículo anterior</span>
+              <span class="blog-post-nav__title">Título del artículo de muestra anterior</span>
+            </a>
+            <a class="blog-post-nav__back" href="blog-listado.html">Volver al blog</a>
+            <a class="blog-post-nav__link blog-post-nav__link--next" href="blog-articulo.html">
+              <span class="blog-post-nav__eyebrow">Siguiente →</span>
+              <span class="blog-post-nav__title">Título del artículo de muestra dos</span>
+            </a>
+          </nav>
         </div>
       </div>
     </article>
@@ -294,6 +622,7 @@
             <figure class="blog-cover" aria-label="Espacio reservado para imagen de portada">
               <span class="blog-cover__label">Portada · 16:10</span>
             </figure>
+            <span class="blog-card__cat">Finanzas personales</span>
             <p class="blog-meta"><time datetime="2026-09-02">02 sep 2026</time> · 4 min</p>
             <h3>Título del artículo de muestra dos</h3>
             <p class="blog-card__excerpt">Texto provisional de marcador para validar el bloque final de últimos artículos en tres columnas.</p>
@@ -304,6 +633,7 @@
             <figure class="blog-cover" aria-label="Espacio reservado para imagen de portada">
               <span class="blog-cover__label">Portada · 16:10</span>
             </figure>
+            <span class="blog-card__cat">Negocio y tarifas</span>
             <p class="blog-meta"><time datetime="2026-08-19">19 ago 2026</time> · 6 min</p>
             <h3>Título del artículo de muestra tres</h3>
             <p class="blog-card__excerpt">Extracto de marcador sin contenido definitivo. Comprueba la coherencia con las tarjetas del listado.</p>
@@ -314,6 +644,7 @@
             <figure class="blog-cover" aria-label="Espacio reservado para imagen de portada">
               <span class="blog-cover__label">Portada · 16:10</span>
             </figure>
+            <span class="blog-card__cat">Mentalidad y método</span>
             <p class="blog-meta"><time datetime="2026-08-05">05 ago 2026</time> · 5 min</p>
             <h3>Título del artículo de muestra cuatro</h3>
             <p class="blog-card__excerpt">Tercera tarjeta de marcador en el bloque inferior para cerrar la maqueta de lectura con continuidad.</p>

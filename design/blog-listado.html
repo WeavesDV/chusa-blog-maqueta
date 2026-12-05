@@ -9,9 +9,13 @@
   <meta name="description" content="Maqueta editorial del listado del blog de Chusa Fernández. Textos de marcador para revisión de diseño.">
   <script>
     (function () {
-      var mode = new URLSearchParams(window.location.search).get('theme');
+      var params = new URLSearchParams(window.location.search);
+      var mode = params.get('theme');
       if (mode === 'light' || mode === 'dark') {
         document.documentElement.setAttribute('data-theme', mode);
+      }
+      if (params.get('estado') === 'vacio') {
+        document.documentElement.setAttribute('data-estado', 'vacio');
       }
     })();
   </script>
@@ -25,7 +29,8 @@
     }
     html.blog[data-theme="dark"] .brand-role,
     html.blog[data-theme="dark"] .blog-meta,
-    html.blog[data-theme="dark"] .blog-cover__label {
+    html.blog[data-theme="dark"] .blog-cover__label,
+    html.blog[data-theme="dark"] .blog-cat-tag {
       color: var(--text-secondary);
     }
     html.blog[data-theme="dark"] .nav-list a {
@@ -70,24 +75,227 @@
     html.blog .nav-list {
       gap: clamp(16px, 1.7vw, 24px);
     }
-    .blog-header {
-      padding-block: clamp(3rem, 6vw, 5rem) var(--space-xl);
+
+    /* Hero del listado con imagen lateral/a sangre (patrón home) */
+    .blog-hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--bg-primary);
+      background-image: url("img/hero-1280.webp");
+      background-position: 140px center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      min-height: clamp(22rem, 34vw, 29rem);
+      display: grid;
+      align-items: center;
+      padding-block: clamp(3rem, 6vw, 4.75rem);
+    }
+    .blog-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        96deg,
+        rgba(247, 242, 233, .99) 0%,
+        rgba(247, 242, 233, .97) 44%,
+        rgba(247, 242, 233, .91) 53%,
+        rgba(247, 242, 233, .40) 61%,
+        rgba(247, 242, 233, 0) 69%
+      );
+    }
+    html.blog[data-theme="dark"] .blog-hero::before {
+      background: linear-gradient(
+        96deg,
+        rgba(58, 45, 90, .99) 0%,
+        rgba(58, 45, 90, .96) 44%,
+        rgba(58, 45, 90, .89) 54%,
+        rgba(58, 45, 90, .44) 63%,
+        rgba(58, 45, 90, .14) 74%
+      );
+    }
+    @media (max-width: 1360px) {
+      .blog-hero {
+        background-position: center;
+      }
+    }
+    @media (max-width: 48rem) {
+      .blog-hero {
+        min-height: 19rem;
+        background-position: 68% 20%;
+        padding-block: var(--space-xl) var(--space-lg);
+      }
+      .blog-hero::before {
+        background: linear-gradient(
+          180deg,
+          rgba(247, 242, 233, .76) 0%,
+          rgba(247, 242, 233, .94) 26%,
+          rgba(247, 242, 233, .98) 100%
+        );
+      }
+      html.blog[data-theme="dark"] .blog-hero::before {
+        background: linear-gradient(
+          180deg,
+          rgba(58, 45, 90, .78) 0%,
+          rgba(58, 45, 90, .94) 26%,
+          rgba(58, 45, 90, .98) 100%
+        );
+      }
+    }
+    .blog-hero__container {
+      position: relative;
+      z-index: 1;
+    }
+    .blog-hero__inner {
+      max-width: 34rem;
+    }
+    .blog-hero h1 {
+      margin: var(--space-xs) 0 var(--space-md);
+      font-size: clamp(2.75rem, 5.5vw, 4.5rem);
+      line-height: 1;
+    }
+    .blog-hero .page-hero__lead {
+      margin: 0;
+      max-width: 52ch;
+    }
+
+    /* Buscador y barra de categorías */
+    .blog-controls {
+      display: grid;
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+      padding-bottom: var(--space-lg);
       border-bottom: 1px solid var(--rule);
     }
-    .blog-header__inner {
-      max-width: var(--container-prose);
+    .blog-search {
+      display: flex;
+      align-items: stretch;
+      gap: var(--space-2xs);
+      max-width: 38rem;
+      width: 100%;
     }
-    .blog-header h1 {
-      margin: var(--space-xs) 0 var(--space-md);
-      font-size: clamp(2.5rem, 5.5vw, 4.25rem);
-      line-height: 1.02;
+    .blog-search__input {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 48px;
+      padding: .7rem 1rem;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: .95rem;
+      transition: border-color 180ms ease;
     }
-    .blog-header .page-hero__lead {
+    .blog-search__input::placeholder {
+      color: var(--text-secondary);
+      opacity: .85;
+    }
+    .blog-search__input:focus,
+    .blog-search__input:focus-visible {
+      border-color: var(--gold-primary);
+      outline: 2px solid var(--gold-primary);
+      outline-offset: 2px;
+    }
+    html.blog[data-theme="dark"] .blog-search__input {
+      background: var(--bg-primary);
+      border-color: var(--neutral-500);
+      color: var(--text-primary);
+    }
+    .blog-search__btn {
+      flex: 0 0 auto;
+      min-height: 48px;
+      padding: .75rem 1.25rem;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: var(--bg-primary);
+      color: var(--purple-primary);
+      font-size: .875rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .blog-search__btn:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+    }
+    html.blog[data-theme="dark"] .blog-search__btn {
+      background: var(--bg-elevated);
+      border-color: var(--neutral-500);
+      color: var(--text-primary);
+    }
+    html.blog[data-theme="dark"] .blog-search__btn:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+    }
+    .blog-categories {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .blog-chips {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: var(--space-2xs);
       margin: 0;
-      max-width: 58ch;
+      padding: 2px 0 var(--space-3xs);
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      max-width: 100%;
     }
+    @media (min-width: 48rem) {
+      .blog-chips {
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+    }
+    .blog-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: .5rem 1rem;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+    }
+    .blog-chip:hover {
+      border-color: var(--gold-primary);
+      color: var(--text-primary);
+    }
+    .blog-chip[aria-pressed="true"] {
+      background: var(--gold-primary);
+      border-color: var(--gold-primary);
+      color: var(--cream);
+    }
+    html.blog[data-theme="dark"] .blog-chip {
+      background: var(--bg-primary);
+      border-color: var(--neutral-500);
+      color: var(--text-secondary);
+    }
+    html.blog[data-theme="dark"] .blog-chip:hover {
+      border-color: var(--gold-primary);
+      color: var(--text-primary);
+    }
+    html.blog[data-theme="dark"] .blog-chip[aria-pressed="true"] {
+      background: var(--gold-primary);
+      border-color: var(--gold-primary);
+      color: var(--purple-deep);
+    }
+
+    /* Listado y tarjetas */
     .blog-list-section {
       border-bottom: 1px solid var(--rule);
+    }
+    .blog-list-section .section__head {
+      margin-bottom: var(--space-lg);
     }
     .blog-list-section .section__head h2 {
       margin: var(--space-2xs) 0 0;
@@ -111,6 +319,30 @@
       letter-spacing: .08em;
       text-transform: uppercase;
     }
+    .blog-card__top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2xs);
+    }
+    .blog-cat-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: .2rem .55rem;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    html.blog[data-theme="dark"] .blog-cat-tag {
+      background: var(--bg-secondary);
+      border-color: var(--neutral-500);
+    }
     .blog-meta {
       margin: 0;
       color: var(--text-secondary);
@@ -121,6 +353,132 @@
       color: var(--text-secondary);
       font-size: .95rem;
     }
+
+    /* Estado vacío (?estado=vacio) */
+    .blog-empty {
+      display: none;
+      max-width: 40rem;
+      margin: var(--space-md) auto 0;
+      padding: clamp(2rem, 4vw, 3.25rem);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      background: var(--bg-primary);
+      text-align: center;
+    }
+    .blog-empty h3 {
+      margin: var(--space-xs) 0 var(--space-sm);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      line-height: 1.15;
+    }
+    .blog-empty__text {
+      margin: 0 auto var(--space-md);
+      max-width: 48ch;
+      color: var(--text-secondary);
+    }
+    .blog-empty__reset {
+      border: 1px solid var(--rule);
+      background: var(--bg-secondary);
+      color: var(--purple-primary);
+    }
+    .blog-empty__reset:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+    }
+    html.blog[data-theme="dark"] .blog-empty {
+      background: var(--bg-primary);
+      border-color: var(--neutral-500);
+    }
+    html.blog[data-theme="dark"] .blog-empty__reset {
+      background: var(--bg-elevated);
+      border-color: var(--neutral-500);
+      color: var(--text-primary);
+    }
+    html.blog[data-theme="dark"] .blog-empty__reset:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+    }
+    html.blog[data-estado="vacio"] .blog-grid,
+    html.blog[data-estado="vacio"] .blog-pagination {
+      display: none;
+    }
+    html.blog[data-estado="vacio"] .blog-empty {
+      display: block;
+    }
+
+    /* Paginación */
+    .blog-pagination {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--rule);
+    }
+    .blog-pagination__list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2xs);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .blog-page {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: .5rem .85rem;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: .875rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+    }
+    .blog-page:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+    }
+    .blog-page[aria-current="page"] {
+      background: var(--gold-primary);
+      border-color: var(--gold-primary);
+      color: var(--cream);
+    }
+    .blog-page--ellipsis {
+      border-color: transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      min-width: 32px;
+      pointer-events: none;
+    }
+    .blog-page[aria-disabled="true"] {
+      opacity: .5;
+      cursor: not-allowed;
+      pointer-events: none;
+      color: var(--text-secondary);
+    }
+    html.blog[data-theme="dark"] .blog-page {
+      background: var(--bg-primary);
+      border-color: var(--neutral-500);
+      color: var(--text-primary);
+    }
+    html.blog[data-theme="dark"] .blog-page:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+    }
+    html.blog[data-theme="dark"] .blog-page[aria-current="page"] {
+      background: var(--gold-primary);
+      border-color: var(--gold-primary);
+      color: var(--purple-deep);
+    }
+    html.blog[data-theme="dark"] .blog-page--ellipsis {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-secondary);
+    }
+
     .blog-cta {
       background: var(--bg-primary);
     }
@@ -176,11 +534,11 @@
   </header>
 
   <main id="main">
-    <section class="section blog-header">
-      <div class="container">
-        <div class="blog-header__inner">
+    <section class="blog-hero" aria-labelledby="blog-hero-titulo">
+      <div class="container blog-hero__container">
+        <div class="blog-hero__inner">
           <p class="eyebrow">Blog editorial</p>
-          <h1>Artículos</h1>
+          <h1 id="blog-hero-titulo">Blog</h1>
           <p class="page-hero__lead">Textos de marcador para validar la maqueta editorial del blog. Aquí se mostrarán las publicaciones definitivas con el mismo criterio tipográfico que el resto de la web.</p>
         </div>
       </div>
@@ -188,17 +546,45 @@
 
     <section class="section section--alt blog-list-section" aria-labelledby="blog-listado-titulo">
       <div class="container">
+        <div class="blog-controls">
+          <form class="blog-search" role="search" action="blog-listado.html" method="get" onsubmit="return false;">
+            <label class="sr-only" for="blog-search-input">Buscar artículos en el blog</label>
+            <input id="blog-search-input" class="blog-search__input" type="search" name="q" placeholder="Buscar por tema, título o palabra clave…" autocomplete="off">
+            <button class="btn blog-search__btn" type="submit">Buscar</button>
+          </form>
+
+          <div class="blog-categories" role="region" aria-label="Filtrar por categoría">
+            <ul class="blog-chips">
+              <li><button class="blog-chip" type="button" aria-pressed="true">Todas</button></li>
+              <li><button class="blog-chip" type="button" aria-pressed="false">Categoría uno</button></li>
+              <li><button class="blog-chip" type="button" aria-pressed="false">Categoría dos</button></li>
+              <li><button class="blog-chip" type="button" aria-pressed="false">Categoría tres</button></li>
+              <li><button class="blog-chip" type="button" aria-pressed="false">Categoría cuatro</button></li>
+            </ul>
+          </div>
+        </div>
+
         <div class="section__head">
           <p class="eyebrow">Publicaciones de muestra</p>
           <h2 id="blog-listado-titulo">Últimos artículos</h2>
         </div>
 
-        <div class="cards cards--3">
+        <div class="blog-empty" role="status" aria-live="polite">
+          <p class="eyebrow">Sin resultados</p>
+          <h3>No hemos encontrado artículos con esa búsqueda</h3>
+          <p class="blog-empty__text">No hay publicaciones de muestra que coincidan con el término introducido. Prueba con otra palabra clave o vuelve a explorar todas las categorías.</p>
+          <a class="btn blog-empty__reset" href="blog-listado.html">Ver todos los artículos</a>
+        </div>
+
+        <div class="cards cards--3 blog-grid">
           <article class="service-card">
             <figure class="blog-cover" aria-label="Espacio reservado para imagen de portada">
               <span class="blog-cover__label">Portada · 16:10</span>
             </figure>
-            <p class="blog-meta"><time datetime="2026-09-14">14 sep 2026</time> · 5 min</p>
+            <div class="blog-card__top">
+              <span class="blog-cat-tag">Categoría uno</span>
+              <p class="blog-meta"><time datetime="2026-09-14">14 sep 2026</time> · 5 min</p>
+            </div>
             <h3>Título del artículo de muestra uno</h3>
             <p class="blog-card__excerpt">Resumen breve de marcador para comprobar el ritmo vertical, la longitud de tres líneas y el contraste sobre la tarjeta.</p>
             <a href="blog-articulo.html">Leer artículo</a>
@@ -208,7 +594,10 @@
             <figure class="blog-cover" aria-label="Espacio reservado para imagen de portada">
               <span class="blog-cover__label">Portada · 16:10</span>
             </figure>
-            <p class="blog-meta"><time datetime="2026-09-02">02 sep 2026</time> · 4 min</p>
+            <div class="blog-card__top">
+              <span class="blog-cat-tag">Categoría dos</span>
+              <p class="blog-meta"><time datetime="2026-09-02">02 sep 2026</time> · 4 min</p>
+            </div>
             <h3>Título del artículo de muestra dos</h3>
             <p class="blog-card__excerpt">Texto provisional sin contenido definitivo del cliente. Sirve para revisar la alineación de titulares y enlaces en el grid.</p>
             <a href="blog-articulo.html">Leer artículo</a>
@@ -218,12 +607,65 @@
             <figure class="blog-cover" aria-label="Espacio reservado para imagen de portada">
               <span class="blog-cover__label">Portada · 16:10</span>
             </figure>
-            <p class="blog-meta"><time datetime="2026-08-19">19 ago 2026</time> · 6 min</p>
+            <div class="blog-card__top">
+              <span class="blog-cat-tag">Categoría tres</span>
+              <p class="blog-meta"><time datetime="2026-08-19">19 ago 2026</time> · 6 min</p>
+            </div>
             <h3>Título del artículo de muestra tres</h3>
             <p class="blog-card__excerpt">Extracto de marcador para validar el comportamiento en móvil a 390 px y en escritorio a 1280 px sin desbordamientos.</p>
             <a href="blog-articulo.html">Leer artículo</a>
           </article>
+
+          <article class="service-card">
+            <figure class="blog-cover" aria-label="Espacio reservado para imagen de portada">
+              <span class="blog-cover__label">Portada · 16:10</span>
+            </figure>
+            <div class="blog-card__top">
+              <span class="blog-cat-tag">Categoría cuatro</span>
+              <p class="blog-meta"><time datetime="2026-08-05">05 ago 2026</time> · 5 min</p>
+            </div>
+            <h3>Título del artículo de muestra cuatro</h3>
+            <p class="blog-card__excerpt">Descripción provisional para validar la segunda fila del grid de seis tarjetas en escritorio y el apilado limpio en móvil.</p>
+            <a href="blog-articulo.html">Leer artículo</a>
+          </article>
+
+          <article class="service-card">
+            <figure class="blog-cover" aria-label="Espacio reservado para imagen de portada">
+              <span class="blog-cover__label">Portada · 16:10</span>
+            </figure>
+            <div class="blog-card__top">
+              <span class="blog-cat-tag">Categoría uno</span>
+              <p class="blog-meta"><time datetime="2026-07-22">22 jul 2026</time> · 7 min</p>
+            </div>
+            <h3>Título del artículo de muestra cinco</h3>
+            <p class="blog-card__excerpt">Texto de relleno editorial en español que permite comprobar la legibilidad del extracto y la jerarquía con la etiqueta superior.</p>
+            <a href="blog-articulo.html">Leer artículo</a>
+          </article>
+
+          <article class="service-card">
+            <figure class="blog-cover" aria-label="Espacio reservado para imagen de portada">
+              <span class="blog-cover__label">Portada · 16:10</span>
+            </figure>
+            <div class="blog-card__top">
+              <span class="blog-cat-tag">Categoría dos</span>
+              <p class="blog-meta"><time datetime="2026-07-08">08 jul 2026</time> · 4 min</p>
+            </div>
+            <h3>Título del artículo de muestra seis</h3>
+            <p class="blog-card__excerpt">Última tarjeta de la página uno para completar la rejilla de tres columnas por dos filas antes del bloque de paginación.</p>
+            <a href="blog-articulo.html">Leer artículo</a>
+          </article>
         </div>
+
+        <nav class="blog-pagination" aria-label="Paginación de artículos">
+          <ul class="blog-pagination__list">
+            <li><span class="blog-page" aria-disabled="true">Anterior</span></li>
+            <li><a class="blog-page" href="blog-listado.html" aria-current="page">1</a></li>
+            <li><a class="blog-page" href="#blog-listado-titulo" aria-label="Página 2">2</a></li>
+            <li><a class="blog-page" href="#blog-listado-titulo" aria-label="Página 3">3</a></li>
+            <li><span class="blog-page blog-page--ellipsis" aria-hidden="true">…</span></li>
+            <li><a class="blog-page" href="#blog-listado-titulo">Siguiente</a></li>
+          </ul>
+        </nav>
       </div>
     </section>
 
@@ -285,6 +727,20 @@
       <p class="footer-disclaimer">Esto no es asesoramiento financiero. Es educación y acompañamiento estratégico. Chusa Fernández Villamil no es asesora registrada ante la CNMV ni recomienda productos de inversión. Las decisiones sobre tu dinero son siempre tuyas.</p>
     </div>
   </footer>
+  <script>
+    (function () {
+      var input = document.getElementById('blog-search-input');
+      if (input && document.documentElement.getAttribute('data-estado') === 'vacio' && !input.value) {
+        input.value = 'presupuesto trimestral';
+      }
+      var chips = document.querySelectorAll('.blog-chip');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+        });
+      });
+    })();
+  </script>
   <script src="../pages/assets/js/alquimia.js"></script>
 </body>
 
